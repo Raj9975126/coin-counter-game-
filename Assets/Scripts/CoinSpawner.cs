@@ -5,7 +5,7 @@ public class CoinSpawner : MonoBehaviour
 {
     [Header("Spawn Settings")]
     public GameObject coinPrefab;
-    public float baseSpawnInterval = 1.1f;
+    public float spawnInterval = 1.1f;
     public float xRange = 7.5f;
     public float spawnY = 6.0f;
     public float initialDelay = 1.5f;
@@ -24,10 +24,10 @@ public class CoinSpawner : MonoBehaviour
             if (GameManager.Instance != null && GameManager.Instance.isGameOver)
                 yield break;
 
-            float currentInterval = baseSpawnInterval;
+            float currentInterval = spawnInterval;
             if (GameManager.Instance != null)
             {
-                currentInterval = Mathf.Max(0.55f, baseSpawnInterval - (GameManager.Instance.score * 0.012f));
+                currentInterval = Mathf.Max(0.55f, spawnInterval - (GameManager.Instance.score * 0.012f));
             }
 
             yield return new WaitForSeconds(currentInterval);
