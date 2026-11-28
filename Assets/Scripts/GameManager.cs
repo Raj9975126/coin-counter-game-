@@ -1,7 +1,5 @@
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using UnityEngine.UI;
-using TMPro;
 
 public class GameManager : MonoBehaviour
 {
@@ -13,17 +11,6 @@ public class GameManager : MonoBehaviour
     public int maxLives = 3;
     public int currentLives;
     public bool isGameOver = false;
-
-    [Header("TextMeshPro UI References")]
-    public TextMeshProUGUI scoreText;
-    public TextMeshProUGUI livesText;
-    public GameObject gameOverPanel;
-    public TextMeshProUGUI finalScoreText;
-
-    [Header("Standard UI Text Fallback")]
-    public Text scoreTextLegacy;
-    public Text livesTextLegacy;
-    public Text finalScoreTextLegacy;
 
     [Header("Audio Settings")]
     public AudioSource audioSource;
@@ -47,13 +34,6 @@ public class GameManager : MonoBehaviour
         isGameOver = false;
         coinsCaught = 0;
         score = 0;
-
-        if (gameOverPanel != null)
-        {
-            gameOverPanel.SetActive(false);
-        }
-
-        UpdateUI();
     }
 
     public void AddScore(int amount)
@@ -62,7 +42,6 @@ public class GameManager : MonoBehaviour
 
         score += amount;
         coinsCaught++;
-        UpdateUI();
         PlaySound(coinCatchSound);
     }
 
@@ -71,7 +50,6 @@ public class GameManager : MonoBehaviour
         if (isGameOver) return;
 
         currentLives--;
-        UpdateUI();
         PlaySound(coinMissSound);
 
         if (currentLives <= 0)
@@ -80,30 +58,10 @@ public class GameManager : MonoBehaviour
         }
     }
 
-    private void UpdateUI()
-    {
-        string scoreStr = "Score: " + score + " | Coins: " + coinsCaught;
-        if (scoreText != null) scoreText.text = scoreStr;
-        if (scoreTextLegacy != null) scoreTextLegacy.text = scoreStr;
-
-        string livesStr = "Lives: " + currentLives;
-        if (livesText != null) livesText.text = livesStr;
-        if (livesTextLegacy != null) livesTextLegacy.text = livesStr;
-    }
-
     private void TriggerGameOver()
     {
         isGameOver = true;
         PlaySound(gameOverSound);
-
-        if (gameOverPanel != null)
-        {
-            gameOverPanel.SetActive(true);
-        }
-
-        string finalStr = "Final Score: " + score + "\nCoins Caught: " + coinsCaught;
-        if (finalScoreText != null) finalScoreText.text = finalStr;
-        if (finalScoreTextLegacy != null) finalScoreTextLegacy.text = finalStr;
     }
 
     private void PlaySound(AudioClip clip)
