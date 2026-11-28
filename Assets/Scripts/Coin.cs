@@ -5,7 +5,9 @@ public enum CoinType
     Yellow,
     White,
     Red,
-    Green
+    Green,
+    Bomb,
+    Heart
 }
 
 public class Coin : MonoBehaviour
@@ -68,6 +70,20 @@ public class Coin : MonoBehaviour
                 if (spriteRenderer != null) spriteRenderer.color = new Color(1f, 0.22f, 0.22f);
                 transform.localScale = new Vector3(0.7f, 0.7f, 1f);
                 break;
+
+            case CoinType.Bomb:
+                scoreValue = 0;
+                fallSpeed = 5.8f;
+                if (spriteRenderer != null) spriteRenderer.color = new Color(0.18f, 0.18f, 0.18f);
+                transform.localScale = new Vector3(0.75f, 0.75f, 1f);
+                break;
+
+            case CoinType.Heart:
+                scoreValue = 0;
+                fallSpeed = 4.8f;
+                if (spriteRenderer != null) spriteRenderer.color = new Color(1f, 0.35f, 0.65f);
+                transform.localScale = new Vector3(0.68f, 0.68f, 1f);
+                break;
         }
     }
 
@@ -80,9 +96,12 @@ public class Coin : MonoBehaviour
 
         if (transform.position.y < bottomLimit)
         {
-            if (GameManager.Instance != null)
+            if (coinType != CoinType.Bomb && coinType != CoinType.Heart)
             {
-                GameManager.Instance.LoseLife();
+                if (GameManager.Instance != null)
+                {
+                    GameManager.Instance.LoseLife();
+                }
             }
             Destroy(gameObject);
         }
@@ -94,7 +113,18 @@ public class Coin : MonoBehaviour
         {
             if (GameManager.Instance != null)
             {
-                GameManager.Instance.AddScore(scoreValue);
+                if (coinType == CoinType.Bomb)
+                {
+                    GameManager.Instance.HitBomb();
+                }
+                else if (coinType == CoinType.Heart)
+                {
+                    GameManager.Instance.AddLife();
+                }
+                else
+                {
+                    GameManager.Instance.AddScore(scoreValue);
+                }
             }
             Destroy(gameObject);
         }

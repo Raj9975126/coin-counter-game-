@@ -169,6 +169,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3cd1e2fdf9f30464f935bf555a7444e7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Coin
+  coinType: 0
   fallSpeed: 5
   scoreValue: 1
   bottomLimit: -5.5
