@@ -5,7 +5,7 @@ public class CoinSpawner : MonoBehaviour
 {
     [Header("Spawn Settings")]
     public GameObject coinPrefab;
-    public float spawnInterval = 1.2f;
+    public float spawnInterval = 1.1f;
     public float xRange = 7.5f;
     public float spawnY = 6.0f;
     public float initialDelay = 1.5f;
@@ -40,6 +40,28 @@ public class CoinSpawner : MonoBehaviour
         float randomX = Random.Range(-xRange, xRange);
         Vector3 spawnPosition = new Vector3(randomX, spawnY, 0f);
 
-        Instantiate(coinPrefab, spawnPosition, Quaternion.identity);
+        GameObject newCoinObj = Instantiate(coinPrefab, spawnPosition, Quaternion.identity);
+        Coin coinScript = newCoinObj.GetComponent<Coin>();
+
+        if (coinScript != null)
+        {
+            float roll = Random.value;
+            if (roll < 0.45f)
+            {
+                coinScript.SetType(CoinType.Yellow);
+            }
+            else if (roll < 0.70f)
+            {
+                coinScript.SetType(CoinType.White);
+            }
+            else if (roll < 0.85f)
+            {
+                coinScript.SetType(CoinType.Green);
+            }
+            else
+            {
+                coinScript.SetType(CoinType.Red);
+            }
+        }
     }
 }
