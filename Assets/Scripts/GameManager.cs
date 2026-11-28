@@ -18,6 +18,9 @@ public class GameManager : MonoBehaviour
     public AudioClip coinCatchSound;
     public AudioClip coinMissSound;
     public AudioClip gameOverSound;
+    public AudioClip backgroundMusic;
+
+    private AudioSource bgmSource;
 
     private void Awake()
     {
@@ -36,6 +39,23 @@ public class GameManager : MonoBehaviour
         coinsCaught = 0;
         score = 0;
         highScore = PlayerPrefs.GetInt("CoinCatcher_HighScore", 0);
+
+#if UNITY_EDITOR
+        if (backgroundMusic == null)
+        {
+            backgroundMusic = UnityEditor.AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/Audio/background_music.wav");
+        }
+#endif
+
+        if (backgroundMusic != null)
+        {
+            bgmSource = gameObject.AddComponent<AudioSource>();
+            bgmSource.clip = backgroundMusic;
+            bgmSource.loop = true;
+            bgmSource.volume = 0.35f;
+            bgmSource.playOnAwake = false;
+            bgmSource.Play();
+        }
     }
 
     public void AddScore(int amount)
@@ -89,6 +109,12 @@ public class GameManager : MonoBehaviour
     private void TriggerGameOver()
     {
         isGameOver = true;
+
+        if (bgmSource != null)
+        {
+            bgmSource.Stop();
+        }
+
         PlaySound(gameOverSound);
     }
 

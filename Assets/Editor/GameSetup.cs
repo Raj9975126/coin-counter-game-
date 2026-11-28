@@ -116,6 +116,7 @@ public class GameSetup
         gm.coinCatchSound = AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/Audio/coin_catch.wav");
         gm.coinMissSound = AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/Audio/coin_miss.wav");
         gm.gameOverSound = AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/Audio/game_over.wav");
+        gm.backgroundMusic = AssetDatabase.LoadAssetAtPath<AudioClip>("Assets/Audio/background_music.wav");
 
         string scenePath = "Assets/Scenes/CoinCatcherGame.unity";
         EditorSceneManager.SaveScene(scene, scenePath);
