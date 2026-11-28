@@ -1,131 +1,83 @@
 # 🎮 Coin Catcher 2D Game (Unity & C#)
 
-A beginner-friendly 2D game project built for college submissions and learning Unity game development fundamentals.
+A beginner-friendly 2D arcade game built in Unity 6 using C#. The player controls a basket to catch falling coins, collect bonus hearts, dodge falling bombs, and compete for the highest score!
 
 ---
 
-## 📁 Project Structure
+## 🌟 Features Added (Development Log - Nov 28, 2026)
 
-All ready-to-use C# scripts are located in `Assets/Scripts/`:
-- [`PlayerController.cs`](file:///Users/rajkumar/Downloads/coin%20earning%20game%20/Assets/Scripts/PlayerController.cs) - Moves the basket horizontally with boundary clamping.
-- [`Coin.cs`](file:///Users/rajkumar/Downloads/coin%20earning%20game%20/Assets/Scripts/Coin.cs) - Moves coin downward, detects catch vs. miss.
-- [`CoinSpawner.cs`](file:///Users/rajkumar/Downloads/coin%20earning%20game%20/Assets/Scripts/CoinSpawner.cs) - Spawns coins at random positions along the top.
-- [`GameManager.cs`](file:///Users/rajkumar/Downloads/coin%20earning%20game%20/Assets/Scripts/GameManager.cs) - Manages Score, Lives, Game Over state, Audio, and UI.
+Today's development added 6 core features:
 
----
+1. **Dual Input Controller (Keyboard & Mouse Drag)**:
+   - Full support for Unity 6's New Input System (`UnityEngine.InputSystem.Keyboard` & `Mouse`).
+   - Move smoothly with **A / D**, **Left / Right Arrow keys**, or **click & drag with your mouse/trackpad** directly on the screen.
+   - Screen boundary clamping prevents the basket from moving off-screen.
 
-## 🚀 Step-by-Step Implementation Guide in Unity
+2. **Multi-Colored Falling Coin System**:
+   - 🟡 **Yellow (Gold Coin)**: +1 Point (Normal Speed, 40% spawn rate)
+   - ⚪ **White (Silver Coin)**: +2 Points (Fast, 20% spawn rate)
+   - 🟢 **Green (Emerald Coin)**: +3 Points (Agile, 15% spawn rate)
+   - 🔴 **Red (Ruby Coin)**: +5 Points (High Speed, 10% spawn rate)
 
-### Step 1: Create the Unity Project
-1. Open **Unity Hub**.
-2. Click **New Project** (Top-right).
-3. Select **2D (Core)** template.
-4. Set **Project Name**: `CoinCatcher`.
-5. Click **Create Project**.
-6. Copy the `Assets/Scripts/` folder from this directory into your Unity project's `Assets/` folder.
+3. **Hazard & Power-Up System**:
+   - 💣 **Bomb Hazard**: Catching a falling bomb subtracts 1 life! Letting it fall safely is rewarded with no penalty.
+   - 💖 **Extra Life Heart**: Rare falling heart that restores +1 lost life (up to 3 max).
 
----
+4. **Persistent High Score & Statistics**:
+   - Automatically tracks and saves the player's all-time **High Score** across restarts using Unity's `PlayerPrefs`.
+   - Real-time on-screen counter showing:
+     - Current Score
+     - Best High Score
+     - Total Coins Caught
+     - Visual Heart Lives (`♥♥♥`)
 
-### Step 2: Create the Player (Basket)
-1. In the **Hierarchy** window, right-click $\rightarrow$ **2D Object** $\rightarrow$ **Sprites** $\rightarrow$ **Square** (or Capsule/Sprite).
-2. Rename it to `Player`.
-3. In the **Inspector**:
-   - Set **Tag** to `"Player"` *(Click Tag dropdown $\rightarrow$ select "Player")*.
-   - **Position**: `X = 0`, `Y = -4`, `Z = 0`.
-   - **Scale**: `X = 2.0`, `Y = 0.5`, `Z = 1` *(Looks like a wide basket or tray)*.
-   - **Color**: Choose any color (e.g., Brown, Green, or Blue).
-4. Click **Add Component** $\rightarrow$ add **Box Collider 2D**.
-5. Click **Add Component** $\rightarrow$ add **Rigidbody 2D**:
-   - Set **Body Type** to `Kinematic`.
-6. Click **Add Component** $\rightarrow$ add **`PlayerController`**.
-   - Set `Move Speed = 10`.
-   - Set `X Boundary = 7.5`.
+5. **Dynamic Difficulty Scaling**:
+   - As the player's score increases, the spawn interval dynamically accelerates, ramping up the challenge!
+
+6. **Retro Chiptune Background Music & Sound FX**:
+   - Synthesized 8-bit arcade looping background music track (`background_music.wav`).
+   - Sound effects for coin catches (`coin_catch.wav`), missed coins / damage (`coin_miss.wav`), and game over (`game_over.wav`).
 
 ---
 
-### Step 3: Create the Coin Prefab
-1. In the **Hierarchy**, right-click $\rightarrow$ **2D Object** $\rightarrow$ **Sprites** $\rightarrow$ **Circle**.
-2. Rename it to `Coin`.
-3. In the **Inspector**:
-   - **Scale**: `X = 0.6`, `Y = 0.6`, `Z = 1`.
-   - **Color**: Yellow / Gold (`#FFD700`).
-4. Click **Add Component** $\rightarrow$ add **Circle Collider 2D**:
-   - ✅ Check **Is Trigger** to **true**.
-5. Click **Add Component** $\rightarrow$ add **Rigidbody 2D**:
-   - Set **Body Type** to `Kinematic`.
-6. Click **Add Component** $\rightarrow$ add **`Coin`**.
-   - Set `Fall Speed = 5`.
-   - Set `Score Value = 1`.
-   - Set `Bottom Limit = -5.5`.
-7. **Make it a Prefab**:
-   - Drag `Coin` from the **Hierarchy** down into your **Assets** window.
-   - Delete `Coin` from the Hierarchy (now safely saved as a prefab).
+## 🪙 Items & Scoring Guide
+
+| Item | Color / Visual | Effect | Falling Speed |
+| :--- | :--- | :--- | :---: |
+| **Gold Coin** | 🟡 Yellow | **+1 Point** | `5.0` |
+| **Silver Coin** | ⚪ White | **+2 Points** | `6.0` |
+| **Emerald Coin** | 🟢 Green | **+3 Points** | `5.5` |
+| **Ruby Coin** | 🔴 Red | **+5 Points** | `7.5` |
+| **Bomb** | 💣 Dark Charcoal | ⚠️ **-1 Life if caught!** | `5.8` |
+| **Heart** | 💖 Pink / Red | ❤️ **+1 Extra Life** | `4.8` |
 
 ---
 
-### Step 4: Create the Coin Spawner
-1. In the **Hierarchy**, right-click $\rightarrow$ **Create Empty**.
-2. Rename it to `CoinSpawner`.
-3. Position: `(0, 6, 0)`.
-4. Click **Add Component** $\rightarrow$ add **`CoinSpawner`**.
-5. Drag your `Coin` prefab from the Assets folder into the **Coin Prefab** field.
-6. Set:
-   - `Spawn Interval = 1.2`
-   - `X Range = 7.5`
-   - `Spawn Y = 6.0`
+## 🕹️ Controls
+
+| Control | Action |
+| :--- | :--- |
+| **A / Left Arrow** | Move Basket Left |
+| **D / Right Arrow** | Move Basket Right |
+| **Mouse / Trackpad Click & Drag** | Drag Basket Left and Right |
+| **Restart Button** | Restart game after Game Over |
 
 ---
 
-### Step 5: Setup UI (Canvas, Score, Lives & Game Over)
-1. In the **Hierarchy**, right-click $\rightarrow$ **UI** $\rightarrow$ **Canvas**.
-2. Select the `Canvas`, in the Inspector:
-   - **UI Scale Mode**: `Scale With Screen Size`.
-   - **Reference Resolution**: `1920 x 1080`.
-3. **Score Text**:
-   - Right-click `Canvas` $\rightarrow$ **UI** $\rightarrow$ **Text - TextMeshPro**.
-   - Rename to `ScoreText`.
-   - Anchor to **Top-Left**, position at `X = 150`, `Y = -50`.
-   - Set text to: `Score: 0`, Font Size `36`, Color `White`.
-4. **Lives Text**:
-   - Right-click `Canvas` $\rightarrow$ **UI** $\rightarrow$ **Text - TextMeshPro**.
-   - Rename to `LivesText`.
-   - Anchor to **Top-Right**, position at `X = -150`, `Y = -50`.
-   - Set text to: `Lives: 3`, Font Size `36`, Color `Red` or `White`.
-5. **Game Over Panel**:
-   - Right-click `Canvas` $\rightarrow$ **UI** $\rightarrow$ **Panel**.
-   - Rename to `GameOverPanel`.
-   - Set background color to semi-transparent black.
-   - Inside `GameOverPanel`, add:
-     - **Title**: TextMeshPro $\rightarrow$ `"GAME OVER"` (Size 60, Centered).
-     - **Final Score**: TextMeshPro $\rightarrow$ name it `FinalScoreText` (Size 36).
-     - **Restart Button**: Right-click `GameOverPanel` $\rightarrow$ **UI** $\rightarrow$ **Button - TextMeshPro**.
-       - Set Button text to `"RESTART"`.
+## 📁 Project Architecture & Scripts
+
+All scripts are located in `Assets/Scripts/`:
+
+- [`PlayerController.cs`](file:///Users/rajkumar/game%202/coin%20counter/Assets/Scripts/PlayerController.cs): Handles keyboard and mouse drag input, boundary clamping, and movement.
+- [`Coin.cs`](file:///Users/rajkumar/game%202/coin%20counter/Assets/Scripts/Coin.cs): Handles multi-type coins, color tinting, point values, bomb damage, and heart life recovery.
+- [`CoinSpawner.cs`](file:///Users/rajkumar/game%202/coin%20counter/Assets/Scripts/CoinSpawner.cs): Handles weighted procedural spawning and dynamic speed scaling.
+- [`GameManager.cs`](file:///Users/rajkumar/game%202/coin%20counter/Assets/Scripts/GameManager.cs): Manages Score, High Score persistence, Coins Caught, Lives, Audio, and on-screen HUD.
 
 ---
 
-### Step 6: Create the GameManager & Audio
-1. In the **Hierarchy**, right-click $\rightarrow$ **Create Empty**.
-2. Rename it to `GameManager`.
-3. Click **Add Component** $\rightarrow$ add **Audio Source**.
-4. Click **Add Component** $\rightarrow$ add **`GameManager`**.
-5. Connect the Inspector fields:
-   - Drag `ScoreText` $\rightarrow$ **Score Text**.
-   - Drag `LivesText` $\rightarrow$ **Lives Text**.
-   - Drag `GameOverPanel` $\rightarrow$ **Game Over Panel**.
-   - Drag `FinalScoreText` $\rightarrow$ **Final Score Text**.
-   - Drag `GameManager` (itself) $\rightarrow$ **Audio Source**.
-   - *(Optional)* Attach audio clips to **Coin Catch Sound**, **Coin Miss Sound**, and **Game Over Sound**.
-6. **Hook up the Restart Button**:
-   - Select the `Restart Button` under `GameOverPanel`.
-   - In Inspector, find **On Click ()** $\rightarrow$ Click **`+`**.
-   - Drag `GameManager` into the object slot.
-   - In the dropdown, choose **`GameManager` $\rightarrow$ `RestartGame()`**.
+## 🚀 How to Run the Project in Unity
 
----
-
-### Step 7: Play and Test! 🕹️
-1. Click the **Play** button at the top of Unity.
-2. Use **A / D** or **Left / Right Arrow keys** to steer your basket.
-3. Catch coins to increase your score!
-4. If a coin falls below the screen, you lose 1 life.
-5. When lives reach 0, the Game Over panel displays your final score and lets you restart with one click!
+1. Open **Unity Hub** and select the `coin counter` project.
+2. Open the scene at `Assets/Scenes/CoinCatcherGame.unity`.
+3. Press the **Play (▶)** button at the top center of Unity.
+4. Catch coins and hearts, avoid bombs, and beat your best High Score!
